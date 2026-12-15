@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BINGO | Ciência da Computação</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            background: #101b2a;
+            color: #eef4fa;
+            font-family: Arial, sans-serif
+        }
+        
+        .reveal {
+            font-size: 30px
+        }
+        
+        .reveal .slides {
+            text-align: left
+        }
+        
+        .reveal h2 {
+            font-size: 1.65em;
+            line-height: 1.12;
+            margin: 0 0 28px;
+            color: #f5f8fc;
+            text-transform: none
+        }
+        
+        .reveal h3 {
+            font-size: 1em;
+            color: #70d7d0;
+            text-transform: none;
+            margin: 0 0 10px
+        }
+        
+        .reveal p {
+            line-height: 1.35;
+            margin: 16px 0
+        }
+        
+        .kicker {
+            font-size: 15px;
+            letter-spacing: 3px;
+            color: #70d7d0;
+            margin-bottom: 20px
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px
+        }
+        
+        .cards article,
+        .entry article,
+        .centerbox,
+        .flow article,
+        .metrics article {
+            background: #203247;
+            border: 1px solid #38516a;
+            border-radius: 12px;
+            padding: 20px
+        }
+        
+        .cards p {
+            font-size: .76em;
+            margin: 0
+        }
+        
+        .gallery {
+            display: flex;
+            gap: 18px;
+            align-items: stretch
+        }
+        
+        .gallery figure {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .reveal figure {
+            margin: 0
+        }
+        
+        .reveal figure img {
+            width: 100%;
+            height: 320px;
+            object-fit: contain;
+            background: #f7f8fa;
+            border-radius: 8px;
+            margin: 0
+        }
+        
+        .reveal figcaption {
+            font-size: 19px;
+            color: #b9cadb;
+            margin-top: 10px
+        }
+        
+        .hero,
+        .split {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 30px;
+            align-items: center
+        }
+        
+        .hero figure img,
+        .split figure img {
+            height: 420px;
+            object-fit: cover
+        }
+        
+        .lead {
+            font-size: 1.15em
+        }
+        
+        .accent {
+            color: #70d7d0;
+            font-weight: bold
+        }
+        
+        .small {
+            font-size: .65em;
+            color: #b9cadb
+        }
+        
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 28px 0
+        }
+        
+        .flow article {
+            flex: 1;
+            text-align: center;
+            padding: 15px 8px;
+            font-size: .73em
+        }
+        
+        .arrow {
+            color: #70d7d0
+        }
+        
+        .metrics,
+        .entry {
+            display: flex;
+            gap: 18px
+        }
+        
+        .metrics article,
+        .entry article {
+            flex: 1;
+            text-align: center
+        }
+        
+        .metrics strong {
+            display: block;
+            font-size: 2em;
+            color: #70d7d0
+        }
+        
+        .statement {
+            font-size: 1.8em;
+            font-weight: bold;
+            max-width: 1000px
+        }
+        
+        .centerbox {
+            text-align: center;
+            padding: 12px
+        }
+        
+        .down {
+            text-align: center;
+            color: #70d7d0;
+            font-size: 25px
+        }
+        
+        .entry article {
+            padding: 12px;
+            font-size: .8em
+        }
+        
+        .entry h3 {
+            margin: 0 0 5px
+        }
+        
+        .centerbox {
+            font-size: .8em
+        }
+        
+        .reveal .slide-number {
+            color: #70d7d0;
+            background: transparent
+        }
+        
+        aside.notes {
+            display: none
+        }
+        
+         :root {
+            --graphite: #2B3147;
+            --deep: #08268F;
+            --blue: #3F6CCF;
+            --cyan: #22D3EE;
+            --purple: #5A3FB2;
+            --terra: #C75A2E;
+            --orange: #F28A34;
+            --warm: #F7F1E8;
+            --gold: #C9A34A;
+            --r-background-color: var(--graphite);
+            --r-main-color: var(--warm);
+            --r-heading-color: var(--warm)
+        }
+        
+        html,
+        body,
+        .reveal,
+        .reveal-viewport,
+        .reveal .slide-background {
+            background-color: var(--graphite)!important;
+            color: var(--warm)
+        }
+        
+        .reveal {
+            font-family: Inter, "Aptos", "Segoe UI", Arial, sans-serif
+        }
+        
+        .reveal h2 {
+            color: var(--warm);
+            font-weight: 750;
+            letter-spacing: -.035em;
+            border-bottom: 2px solid var(--blue);
+            padding-bottom: 15px
+        }
+        
+        .reveal h3,
+        .accent,
+        .arrow,
+        .down,
+        .metrics strong,
+        .reveal .slide-number {
+            color: var(--cyan)
+        }
+        
+        .kicker {
+            color: var(--gold);
+            font-weight: 700
+        }
+        
+        .small,
+        .reveal figcaption {
+            color: var(--warm);
+            opacity: .85
+        }
+        
+        .cards article,
+        .entry article,
+        .centerbox,
+        .flow article,
+        .metrics article {
+            background: color-mix(in srgb, var(--graphite) 85%, var(--blue));
+            border: 1px solid var(--blue);
+            border-radius: 8px
+        }
+        
+        .reveal figure img {
+            background: var(--warm)
+        }
+        
+        .reveal .controls {
+            color: var(--cyan)
+        }
+        
+        .reveal .progress {
+            color: var(--orange)
+        }
+        
+        .reveal .cover {
+            text-align: center
+        }
+        
+        .cover .cover-title {
+            font-size: 60px;
+            line-height: 1.06;
+            letter-spacing: -.045em;
+            font-weight: 800;
+            color: var(--warm);
+            margin: 0 auto 12px;
+            max-width: 1120px
+        }
+        
+        .cover .cover-subtitle {
+            font-size: 28px;
+            color: var(--cyan);
+            margin: 0 0 18px
+        }
+        
+        .cover .cover-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px
+        }
+        
+        .cover .cover-logo {
+            width: 68px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3))
+        }
+        
+        .cover .cover-body {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 28px;
+            align-items: end;
+            text-align: left
+        }
+        
+        .cover .cover-art {
+            width: 100%;
+            height: 320px;
+            object-fit: contain;
+            display: block
+        }
+        
+        .cover .author {
+            border-left: 5px solid var(--orange);
+            background: color-mix(in srgb, var(--graphite) 78%, var(--blue));
+            padding: 24px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+            font-size: 21px;
+            line-height: 1.5
+        }
+        
+        .cover .author strong {
+            display: block;
+            font-size: 29px;
+            color: var(--warm)
+        }
+        
+        .cover .author .contact {
+            color: var(--cyan);
+            font-size: 18px
+        }
+        
+        .cover .cover-label {
+            color: var(--gold);
+            font-size: 15px;
+            letter-spacing: 3px;
+            margin-bottom: 0;
+            font-weight: 700
+        }
+        
+        .brand-corner {
+            position: fixed;
+            top: 18px;
+            right: 22px;
+            width: 66px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3));
+            z-index: 30;
+            pointer-events: none;
+            transition: opacity .25s ease
+        }
+        
+        .brand-corner.is-hidden {
+            opacity: 0
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section class="cover">
+                <div class="cover-header">
+                    <img class="cover-logo" src="assets/logo_bingo_abdus.png" alt="Logo BINGO ABDUS">
+                    <div class="cover-label">BINGO · UFCG · CIÊNCIA E TECNOLOGIA</div>
+                </div>
+                <h1 class="cover-title">Oportunidades para Ciência da Computação no BINGO</h1>
+                <p class="cover-subtitle">Fábrica de Software Científico e Infraestrutura Digital</p>
+                <div class="cover-body"><img class="cover-art" src="assets/bingo-perfil.webp" alt="Representação do radiotelescópio BINGO em perfil">
+                    <div class="author"><strong>Luciano Barosi</strong>Universidade Federal de Campina Grande<br><span class="contact">Contato: [e-mail institucional]</span></div>
+                </div>
+                <aside class="notes">1 min. Apresentar a proposta como visão de implantação, não estrutura já formalizada.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 01 / PROPOSTA</div>
+                <h2>Uma fábrica, três resultados</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Produção</h3>
+                        <p>Software, dados e serviços científicos sustentáveis.</p>
+                    </article>
+                    <article>
+                        <h3>Formação</h3>
+                        <p>Competências demonstradas e autonomia supervisionada.</p>
+                    </article>
+                    <article>
+                        <h3>Pesquisa</h3>
+                        <p>Problemas computacionais reais, métodos e experimentação.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Antecipar a fábrica e explicar que voltaremos à organização após conhecer os problemas.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 02 / FRONTEND</div>
+                <h2>O que queremos observar?</h2>
+                <div class="split">
+                    <figure><img src="assets/bingo.jpg" alt="BINGO">
+                        <figcaption>BINGO</figcaption>
+                    </figure>
+                    <div>
+                        <p class="lead">Mapear a distribuição de hidrogênio neutro no Universo.</p>
+                        <p>Emissão de 21 cm, estrutura em grande escala, oscilações acústicas bariônicas e expansão cósmica.</p>
+                        <p class="accent">Medir sinais fracos em presença de ruído e interferências.</p>
+                    </div>
+                </div>
+                <aside class="notes">2 min. Explicar redshift e por que a observação exige integração e calibração.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 02 / FRONTEND</div>
+                <h2>Da antena ao receptor</h2>
+                <div class="gallery">
+                    <figure><img src="assets/bingo.jpg" alt="BINGO — grandes refletores">
+                        <figcaption>BINGO — grandes refletores</figcaption>
+                    </figure>
+                    <figure><img src="assets/uirapuru.webp" alt="Uirapuru — bancada científica">
+                        <figcaption>Uirapuru — bancada científica</figcaption>
+                    </figure>
+                    <figure><img src="assets/horn.jpeg" alt="Corneta experimental — exemplo didático">
+                        <figcaption>Corneta experimental — exemplo didático</figcaption>
+                    </figure>
+                </div>
+                <aside class="notes">3 min. Comparar escalas e explicar captação, polarização, amplificação e filtragem. A corneta didática é ilustrativa, não afirmar que pertence ao BINGO.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 02 / FRONTEND</div>
+                <h2>O sinal torna-se informação</h2>
+                <div class="flow">
+                    <article>Céu</article><b class="arrow">→</b>
+                    <article>Antena</article><b class="arrow">→</b>
+                    <article>LNA + filtro</article><b class="arrow">→</b>
+                    <article>ADC</article><b class="arrow">→</b>
+                    <article>FFT / integração</article><b class="arrow">→</b>
+                    <article>Rede + dados</article>
+                </div>
+                <p class="lead">O frontend condiciona o sinal. O backend digitaliza, transforma e transporta.</p>
+                <aside class="notes">2 min. Explicar que ruído, ganho e banda condicionam a interpretação dos dados.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 03 / BACKEND</div>
+                <h2>Instrumentação digital</h2>
+                <div class="gallery">
+                    <figure><img src="assets/skarab.webp" alt="SKARAB · FPGA e ADC">
+                        <figcaption>SKARAB · FPGA e ADC</figcaption>
+                    </figure>
+                    <figure><img src="assets/usrp.webp" alt="USRP · rádio definido por software">
+                        <figcaption>USRP · rádio definido por software</figcaption>
+                    </figure>
+                    <figure><img src="assets/rtl.webp" alt="RTL-SDR · experimentação">
+                        <figcaption>RTL-SDR · experimentação</figcaption>
+                    </figure>
+                    <figure><img src="assets/sa.webp" alt="Analisador de espectro · caracterização">
+                        <figcaption>Analisador de espectro · caracterização</figcaption>
+                    </figure>
+                </div>
+                <aside class="notes">3 min. Diferenciar backend de aquisição, SDR e instrumento de teste. Imagens ilustrativas dos equipamentos.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 03 / BACKEND</div>
+                <h2>Da FPGA ao servidor</h2>
+                <div class="flow">
+                    <article>ADC</article><b class="arrow">→</b>
+                    <article>PFB / FFT</article><b class="arrow">→</b>
+                    <article>Acumulação</article><b class="arrow">→</b>
+                    <article>UDP / SPEAD</article><b class="arrow">→</b>
+                    <article>Ingestão</article><b class="arrow">→</b>
+                    <article>Persistência</article>
+                </div>
+                <div class="cards">
+                    <article>
+                        <h3>Redes</h3>
+                        <p>Perdas, ordenação e throughput.</p>
+                    </article>
+                    <article>
+                        <h3>Tempo</h3>
+                        <p>PPS, referência de frequência e timestamps.</p>
+                    </article>
+                    <article>
+                        <h3>Qualidade</h3>
+                        <p>Saturação, integridade e calibração.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Usar SKARAB como caso de integração hardware/software.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 03 / BACKEND</div>
+                <h2>Quanto dado produzimos?</h2>
+                <div class="metrics">
+                    <article><strong>15</strong>cornetas</article>
+                    <article><strong>4096</strong>canais</article>
+                    <article><strong>4</strong>produtos de 32 bits</article>
+                </div>
+                <p class="lead">≈ 0,98 MB/s a 1 s de integração<br>≈ 30,7 GB/s a 32 µs</p>
+                <p class="small">Cenário ilustrativo: 15 × 4096 × 4 × 4 bytes por integração; sem cabeçalhos ou overhead.</p>
+                <aside class="notes">2 min. Mostrar que o modo rápido exige escolhas de redução, capacidade de rede e processamento. Não apresentar como taxa operacional validada.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 04 / STACK</div>
+                <h2>Nosso ecossistema tecnológico</h2>
+                <div class="gallery">
+                    <figure><img src="assets/python.webp" alt="Python">
+                        <figcaption>Python</figcaption>
+                    </figure>
+                    <figure><img src="assets/ubuntu.webp" alt="Linux / Ubuntu">
+                        <figcaption>Linux / Ubuntu</figcaption>
+                    </figure>
+                    <figure><img src="assets/postgres.webp" alt="PostgreSQL">
+                        <figcaption>PostgreSQL</figcaption>
+                    </figure>
+                    <figure><img src="assets/matlab.webp" alt="MATLAB / Simulink">
+                        <figcaption>MATLAB / Simulink</figcaption>
+                    </figure>
+                </div>
+                <p>Git · Conda · Docker · JupyterHub · GNU Radio · ZMQ</p>
+                <aside class="notes">2 min. Distinguir ferramentas de competências; stack de trabalho e tecnologias em desenvolvimento.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 04 / STACK</div>
+                <h2>Dados multidimensionais e computação distribuída</h2>
+                <div class="gallery">
+                    <figure><img src="assets/xarray.png" alt="xarray · dimensões e coordenadas">
+                        <figcaption>xarray · dimensões e coordenadas</figcaption>
+                    </figure>
+                    <figure><img src="assets/dask.jpg" alt="Dask · scheduler e workers">
+                        <figcaption>Dask · scheduler e workers</figcaption>
+                    </figure>
+                </div>
+                <p>Abstração de dados, paralelismo, memória e escalabilidade.</p>
+                <aside class="notes">2 min. Exemplificar frequência × tempo × polarização e particionamento de tarefas.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 04 / STACK</div>
+                <h2>Persistência, modelos e visualização</h2>
+                <div class="gallery">
+                    <figure><img src="assets/hdf.webp" alt="HDF5 · dados e metadados">
+                        <figcaption>HDF5 · dados e metadados</figcaption>
+                    </figure>
+                    <figure><img src="assets/orm.webp" alt="ORM · modelos e persistência">
+                        <figcaption>ORM · modelos e persistência</figcaption>
+                    </figure>
+                    <figure><img src="assets/viz.jpeg" alt="Visualização interativa · exemplo genérico">
+                        <figcaption>Visualização interativa · exemplo genérico</figcaption>
+                    </figure>
+                </div>
+                <p>SDHDF · SQLModel/Pydantic · Panel/HoloViews</p>
+                <aside class="notes">2 min. Diferenciar banco de metadados, arquivos científicos e visualização. O dashboard enviado não representa dados BINGO.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 05 / PROJETOS</div>
+                <h2>Portfólio: aquisição e instrumentação</h2>
+                <div class="cards">
+                    <article>
+                        <h3>CALLISTO + CalibrationUnit4Callisto</h3>
+                        <p>Observação solar e calibração.</p>
+                    </article>
+                    <article>
+                        <h3>ADSB</h3>
+                        <p>Decodificação e rastreamento de aeronaves.</p>
+                    </article>
+                    <article>
+                        <h3>ARDUINO-SENSORS-STREAM</h3>
+                        <p>Telemetria ambiental e sensores distribuídos.</p>
+                    </article>
+                    <article>
+                        <h3>RADIOHORN</h3>
+                        <p>Aquisição RF e controle de observação.</p>
+                    </article>
+                    <article>
+                        <h3>SKARAB_DEV</h3>
+                        <p>Controle, aquisição e bancada GNU Radio / USRP.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Inventário fornecido, sem inferir maturidade ou implantação.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 05 / PROJETOS</div>
+                <h2>Portfólio: processamento e dados</h2>
+                <div class="cards">
+                    <article>
+                        <h3>RFSTREAM</h3>
+                        <p>Pipeline modular de processamento RF.</p>
+                    </article>
+                    <article>
+                        <h3>RadioSkySimSuite</h3>
+                        <p>Simulações e geração de dados sintéticos.</p>
+                    </article>
+                    <article>
+                        <h3>BINGO_SDHDF</h3>
+                        <p>Persistência científica estruturada em HDF5.</p>
+                    </article>
+                    <article>
+                        <h3>UIRAPURU</h3>
+                        <p>Processamento e análise especializada no contexto da bancada.</p>
+                    </article>
+                    <article>
+                        <h3>BINGOEPCAPS</h3>
+                        <p>Captura e análise de fluxos de pacotes.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Apresentar os demais itens do inventário. Evitar tamanho de repositório como métrica de qualidade.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 05 / PROJETOS</div>
+                <h2>Um ecossistema em construção</h2>
+                <div class="flow">
+                    <article>Instrumentação</article><b class="arrow">→</b>
+                    <article>Aquisição</article><b class="arrow">→</b>
+                    <article>RFSTREAM / análise</article><b class="arrow">→</b>
+                    <article>SDHDF / catálogo</article><b class="arrow">→</b>
+                    <article>Ciência</article>
+                </div>
+                <p class="lead">Simulação e controle atravessam a cadeia.</p>
+                <p>RadioSkySimSuite: dados sintéticos para validação.<br>KUNLUN: proposta de integração, controle e monitoramento.</p>
+                <aside class="notes">2 min. Arquitetura conceitual, não afirmar que todos os componentes já estão integrados. KUNLUN vem do planejamento anterior, não do inventário anexo.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 05 / PROJETOS</div>
+                <h2>O próximo desafio é a continuidade</h2>
+                <p class="statement">Um projeto científico dura mais que as equipes que o desenvolvem.</p>
+                <p>CI/CD · documentação · testes · desempenho · implantação · manutenção</p>
+                <aside class="notes">1 min. Próximos passos do inventário e transição para a fábrica.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / GOVERNANÇA</div>
+                <h2>Quatro origens de demanda</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Ciência</h3>
+                        <p>Programa científico e necessidades já mapeadas.</p>
+                    </article>
+                    <article>
+                        <h3>Conjuntura</h3>
+                        <p>Operação, manutenção e incidentes.</p>
+                    </article>
+                    <article>
+                        <h3>Oportunidade</h3>
+                        <p>Pesquisa, inovação e parcerias.</p>
+                    </article>
+                    <article>
+                        <h3>Divulgação</h3>
+                        <p>Educação, extensão e comunicação pública.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Origem não determina prioridade.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / GOVERNANÇA</div>
+                <h2>Governar o problema. Engenheirar a solução.</h2>
+                <div class="two">
+                    <div class="cards">
+                        <article>
+                            <h3>Comitê Gestor</h3>
+                            <p>Problema, lógica de negócio, requisitos funcionais de alto nível e prioridade.</p>
+                        </article>
+                        <article>
+                            <h3>Fábrica</h3>
+                            <p>Levantamento de requisitos, arquitetura, WPs, estimativas, alocação e execução.</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="flow">
+                    <article>Demanda</article><b class="arrow">→</b>
+                    <article>Priorização</article><b class="arrow">→</b>
+                    <article>Engenharia</article><b class="arrow">→</b>
+                    <article>Work packages</article>
+                </div>
+                <aside class="notes">3 min. Comitê não distribui tarefas. Fábrica devolve alternativas quando necessário.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / GOVERNANÇA</div>
+                <h2>Produto, trabalho e prestação de contas</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Comitê Gestor</h3>
+                        <p>Stakeholder institucional e decisões estratégicas.</p>
+                    </article>
+                    <article>
+                        <h3>Gerente de Produto</h3>
+                        <p>Delegado do comitê; interface funcional e aceite dentro do mandato.</p>
+                    </article>
+                    <article>
+                        <h3>Responsável técnico</h3>
+                        <p>Arquitetura, qualidade e integração.</p>
+                    </article>
+                    <article>
+                        <h3>Gestão da fábrica</h3>
+                        <p>Capacidade, alocação, execução e supervisão.</p>
+                    </article>
+                </div>
+                <p class="accent">Revisões trimestrais ou conforme natureza e criticidade do projeto.</p>
+                <aside class="notes">2 min. Distinguir produto de WP e acompanhamento operacional de revisão estratégica.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / OPERAÇÃO</div>
+                <h2>Do problema ao pacote de trabalho</h2>
+                <div class="flow">
+                    <article>Descoberta</article><b class="arrow">→</b>
+                    <article>Requisitos</article><b class="arrow">→</b>
+                    <article>Arquitetura</article><b class="arrow">→</b>
+                    <article>WPs</article><b class="arrow">→</b>
+                    <article>Alocação</article><b class="arrow">→</b>
+                    <article>Validação</article>
+                </div>
+                <p>Exemplo: monitorar a qualidade das observações.</p>
+                <div class="cards">
+                    <article>
+                        <h3>WP01–02</h3>
+                        <p>Telemetria e persistência.</p>
+                    </article>
+                    <article>
+                        <h3>WP03–04</h3>
+                        <p>Detecção de anomalias e visualização.</p>
+                    </article>
+                    <article>
+                        <h3>WP05–06</h3>
+                        <p>Acesso, testes e implantação.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Processo iterativo, com critérios de aceite e plano de sustentação.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / COMPETÊNCIAS</div>
+                <h2>Domínios de competência</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Engenharia e sistemas</h3>
+                        <p>D1 Software e arquitetura<br>D2 Redes e sistemas distribuídos<br>D3 Sistemas operacionais e plataforma</p>
+                    </article>
+                    <article>
+                        <h3>Dados e ciência</h3>
+                        <p>D4 Engenharia e curadoria de dados<br>D5 Algoritmos, computação científica e HPC<br>D6 IA e análise de dados</p>
+                    </article>
+                    <article>
+                        <h3>Confiabilidade</h3>
+                        <p>D7 Segurança e resiliência<br>D8 DevOps, SRE e operação científica</p>
+                    </article>
+                    <article>
+                        <h3>Interação e educação</h3>
+                        <p>D9 IHC e visualização<br>D10 Tecnologias educacionais e divulgação</p>
+                    </article>
+                </div>
+                <aside class="notes">3 min. Domínios não são departamentos; mapear disciplinas e professores.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / FORMAÇÃO</div>
+                <h2>Alocar competências, não preencher vagas</h2>
+                <div class="flow">
+                    <article>Requisitos do WP</article><b class="arrow">→</b>
+                    <article>Competências necessárias</article><b class="arrow">→</b>
+                    <article>Capacidade + supervisão</article><b class="arrow">→</b>
+                    <article>Equipe temporária</article>
+                </div>
+                <div class="cards">
+                    <article>
+                        <h3>Aprendiz</h3>
+                        <p>Orientação próxima.</p>
+                    </article>
+                    <article>
+                        <h3>Colaborador</h3>
+                        <p>Execução com revisão.</p>
+                    </article>
+                    <article>
+                        <h3>Responsável</h3>
+                        <p>Autonomia delimitada.</p>
+                    </article>
+                    <article>
+                        <h3>Referência técnica</h3>
+                        <p>Orienta e valida.</p>
+                    </article>
+                </div>
+                <aside class="notes">3 min. Maturidade por competência, evidências e capacidade limitada de mentoria.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / GOVERNANÇA TÉCNICA</div>
+                <h2>Professores: uma rede de especialidades</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Especialista</h3>
+                        <p>Revisões de arquitetura, padrões e pareceres.</p>
+                    </article>
+                    <article>
+                        <h3>Orientador / mentor</h3>
+                        <p>Supervisão, TCC, IC e avaliação formativa.</p>
+                    </article>
+                    <article>
+                        <h3>Pesquisador associado</h3>
+                        <p>Hipóteses, métodos e experimentação.</p>
+                    </article>
+                    <article>
+                        <h3>Docente de disciplina</h3>
+                        <p>Projetos integradores e extensão.</p>
+                    </article>
+                </div>
+                <p>Núcleo técnico permanente + rede acadêmica mobilizável.</p>
+                <aside class="notes">2 min. Participação em intensidades diferentes, sem exigir operação diária.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / INFRAESTRUTURA</div>
+                <h2>Infraestrutura é uma plataforma de serviços</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Desenvolvimento</h3>
+                        <p>Git, CI/CD, testes e artefatos.</p>
+                    </article>
+                    <article>
+                        <h3>Computação</h3>
+                        <p>JupyterHub, CPU/GPU e ambientes reproduzíveis.</p>
+                    </article>
+                    <article>
+                        <h3>Dados</h3>
+                        <p>Catálogo, armazenamento, retenção e backups.</p>
+                    </article>
+                    <article>
+                        <h3>Operação segura</h3>
+                        <p>Identidade, logs, métricas, alertas e recuperação.</p>
+                    </article>
+                </div>
+                <aside class="notes">2 min. Capacidade de sustentação, segurança por projeto e menor privilégio.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / DADOS E CIÊNCIA</div>
+                <h2>O software integra o método científico</h2>
+                <div class="cards">
+                    <article>
+                        <h3>Verificação ≠ validação</h3>
+                        <p>Implementação correta não garante resultado científico válido.</p>
+                    </article>
+                    <article>
+                        <h3>Proveniência</h3>
+                        <p>Reconstruir dados, versões, parâmetros e transformações.</p>
+                    </article>
+                    <article>
+                        <h3>Reprodutibilidade</h3>
+                        <p>Reexecutar análises em condições documentadas.</p>
+                    </article>
+                    <article>
+                        <h3>FAIR</h3>
+                        <p>Encontrável, acessível, interoperável e reutilizável.</p>
+                    </article>
+                </div>
+                <p class="accent">Disponibilidade operacional ≠ qualidade científica.</p>
+                <aside class="notes">2 min. Exemplo: rede disponível, mas ADC saturado ou timestamps incorretos. FAIR não implica acesso irrestrito.</aside>
+            </section>
+            <section>
+                <div class="kicker">BINGO / 06 / PARTICIPAÇÃO</div>
+                <h2>Encontre seu caminho de entrada</h2>
+                <div class="entry">
+                    <article>
+                        <h3>Professores</h3>Especialidade · orientação · pesquisa · revisão</article>
+                    <article>
+                        <h3>Estudantes</h3>Disciplinas · extensão · IC · TCC · contribuição</article>
+                </div>
+                <div class="down">↓　　　　　　　　　↓</div>
+                <div class="centerbox">Catálogo de competências + requisitos dos WPs<br><small>Comitê → gerente de produto ↔ fábrica</small></div>
+                <div class="down">↓</div>
+                <div class="centerbox">Alocação matricial · execução supervisionada · progressão</div>
+                <div class="down">↓</div>
+                <div class="entry">
+                    <article>Software, dados e operação</article>
+                    <article>Formação, pesquisa e divulgação</article>
+                </div>
+                <p class="accent">Formar pessoas enquanto construímos ciência.</p>
+                <aside class="notes">4 min. Encerrar com convite à participação; não prometer vagas ou bolsas ainda não definidas.</aside>
+            </section>
+        </div>
+    </div>
+    <img class="brand-corner is-hidden" src="assets/logo_bingo_abdus.png" alt="BINGO ABDUS">
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+    <script>
+        if (window.Reveal) {
+            Reveal.initialize({
+                width: 1280,
+                height: 720,
+                margin: 0.055,
+                hash: true,
+                slideNumber: 'c/t',
+                transition: 'fade',
+                plugins: window.RevealNotes ? [RevealNotes] : []
+            });
+            const brand = document.querySelector('.brand-corner');
+            const syncBrand = () => {
+                const current = Reveal.getCurrentSlide();
+                if (brand) brand.classList.toggle('is-hidden', !!current && current.classList.contains('cover'));
+            };
+            Reveal.on('ready', syncBrand);
+            Reveal.on('slidechanged', syncBrand);
+        } else {
+            document.body.classList.add('fallback');
+            let slides = [...document.querySelectorAll('section')],
+                i = 0;
+
+            function show() {
+                slides.forEach((s, j) => s.style.display = j === i ? 'block' : 'none');
+            }
+            document.addEventListener('keydown', e => {
+                if (['ArrowRight', 'ArrowDown', ' '].includes(e.key)) i = Math.min(i + 1, slides.length - 1);
+                if (['ArrowLeft', 'ArrowUp'].includes(e.key)) i = Math.max(i - 1, 0);
+                show()
+            });
+            show();
+        }
+    </script>
+    <style>
+        .fallback .slides {
+            position: static;
+            width: auto;
+            height: auto;
+            max-width: 1200px;
+            margin: 4vh auto;
+            padding: 20px
+        }
+        
+        .fallback section {
+            position: static
+        }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BINGO · Apresentações</title>
+    <style>
+         :root {
+            --graphite: #2B3147;
+            --graphite-soft: #343b53;
+            --deep: #08268F;
+            --blue: #3F6CCF;
+            --cyan: #22D3EE;
+            --purple: #5A3FB2;
+            --terra: #C75A2E;
+            --orange: #F28A34;
+            --warm: #F7F1E8;
+            --gold: #C9A34A;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--graphite);
+            color: var(--warm);
+            font-family: Inter, "Aptos", "Segoe UI", Arial, sans-serif
+        }
+        
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0, rgba(63, 108, 207, .22), transparent 55%), var(--graphite)
+        }
+        
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 56px 24px 72px
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 48px
+        }
+        
+        .hero-logo {
+            width: 210px;
+            max-width: 55vw;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px;
+            filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .35))
+        }
+        
+        .hero-kicker {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin: 0 0 10px
+        }
+        
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.1;
+            letter-spacing: -.03em;
+            font-weight: 800;
+            margin: 0 0 10px
+        }
+        
+        .hero-subtitle {
+            color: var(--cyan);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            margin: 0
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin: 0 0 14px
+        }
+        
+        .presentations {
+            display: grid;
+            gap: 16px
+        }
+        
+        details.presentation {
+            background: linear-gradient(135deg, rgba(52, 59, 83, .95), rgba(43, 49, 71, .95));
+            border: 1px solid var(--blue);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color .2s ease, box-shadow .2s ease
+        }
+        
+        details.presentation[open] {
+            border-color: var(--cyan);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .3)
+        }
+        
+        summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 6px 20px;
+            align-items: center
+        }
+        
+        summary::-webkit-details-marker {
+            display: none
+        }
+        
+        .summary-main {
+            min-width: 0
+        }
+        
+        .presentation-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+        
+        .presentation-meta .sep {
+            color: var(--blue);
+            font-weight: 400
+        }
+        
+        .presentation-meta strong {
+            color: var(--warm)
+        }
+        
+        .presentation-title {
+            display: inline-block;
+            color: var(--warm);
+            text-decoration: none;
+            font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+            font-weight: 750;
+            line-height: 1.25;
+            letter-spacing: -.02em;
+            border-bottom: 2px solid transparent;
+            transition: color .2s ease, border-color .2s ease
+        }
+        
+        .presentation-title:hover,
+        .presentation-title:focus-visible {
+            color: var(--cyan);
+            border-bottom-color: var(--cyan)
+        }
+        
+        .chevron {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid var(--blue);
+            color: var(--cyan);
+            font-size: 18px;
+            line-height: 1;
+            transition: transform .2s ease, background .2s ease
+        }
+        
+        details.presentation[open] .chevron {
+            transform: rotate(180deg);
+            background: rgba(34, 211, 238, .12)
+        }
+        
+        .presentation-body {
+            border-top: 1px solid rgba(63, 108, 207, .5);
+            padding: 20px 24px 24px;
+            display: grid;
+            gap: 14px
+        }
+        
+        .presentation-body p {
+            margin: 0;
+            line-height: 1.55;
+            font-size: .98rem
+        }
+        
+        .presentation-body .label {
+            color: var(--cyan);
+            font-weight: 700
+        }
+        
+        .presentation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            padding-top: 4px
+        }
+        
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--orange);
+            color: #1c2233;
+            text-decoration: none;
+            font-weight: 750;
+            font-size: .95rem;
+            padding: 11px 18px;
+            border-radius: 8px;
+            transition: transform .15s ease, filter .15s ease
+        }
+        
+        .button:hover,
+        .button:focus-visible {
+            filter: brightness(1.08);
+            transform: translateY(-1px)
+        }
+        
+        .button.secondary {
+            background: transparent;
+            color: var(--cyan);
+            border: 1px solid var(--blue)
+        }
+        
+        .footer {
+            margin-top: 44px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(63, 108, 207, .5);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            color: rgba(247, 241, 232, .75);
+            font-size: .85rem
+        }
+        
+        .footer a {
+            color: var(--cyan);
+            text-decoration: none
+        }
+        
+        .footer a:hover,
+        .footer a:focus-visible {
+            text-decoration: underline
+        }
+        
+        @media (max-width: 640px) {
+            .page {
+                padding: 36px 16px 56px
+            }
+            summary,
+            .presentation-body {
+                padding-left: 16px;
+                padding-right: 16px
+            }
+            .hero-logo {
+                width: 160px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <header class="hero">
+            <img class="hero-logo" src="assets/logo_bingo_abdus.png" alt="Logo BINGO ABDUS">
+            <p class="hero-kicker">BINGO-PB</p>
+            <h1>Apresentações</h1>
+            <p class="hero-subtitle">Materiais, propostas e resultados do projeto BINGO</p>
+        </header>
+
+        <p class="section-title">Apresentações disponíveis</p>
+
+        <section class="presentations" aria-label="Lista de apresentações">
+            <details class="presentation" open>
+                <summary>
+                    <div class="summary-main">
+                        <div class="presentation-meta">
+                            <span>15/12/2026</span>
+                            <span class="sep">—</span>
+                            <span>Universidade Estadual da Paraíba <strong>UEPB</strong></span>
+                        </div>
+                        <a class="presentation-title" href="2026/UEPB_computing_science/" onclick="event.stopPropagation()">Oportunidades para Ciência da Computação no BINGO</a>
+                    </div>
+                    <span class="chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="presentation-body">
+                    <p><span class="label">Apresentador:</span> Luciano Barosi</p>
+                    <p><span class="label">Resumo:</span> Apresentação da proposta de uma fábrica de software científico e infraestrutura digital para o projeto BINGO, com foco nas oportunidades para a Ciência da Computação: do frontend ao backend, stack tecnológico, portfólio de projetos, governança e formação de pessoas.</p>
+                    <div class="presentation-actions">
+                        <a class="button" href="2026/UEPB_computing_science/">Abrir apresentação →</a>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <footer class="footer">
+            <span>BINGO-PB · Universidade Estadual da Paraíba · 2026</span>
+            <span><a href="https://github.com/BINGO-PB">github.com/BINGO-PB</a></span>
+        </footer>
+    </main>
+</body>
+
+</html>

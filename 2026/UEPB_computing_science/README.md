@@ -1,0 +1,2 @@
+# Apresentação BINGO
+Abra index.html no navegador. Reveal.js 5.2.1 é carregado por CDN; sem internet há navegação básica por setas. Pressione S para notas do apresentador (com Reveal carregado), F para tela cheia, Esc para visão geral. Edite os sections no HTML. Para servir localmente: `python -m http.server 8000`. As imagens são fornecidas pelo autor; verificar créditos antes de publicação externa. Inventário.md é a fonte do portfólio. As notas distinguem exemplos, propostas e dados não validados.
